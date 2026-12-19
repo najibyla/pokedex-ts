@@ -6,6 +6,7 @@ import { commandCatch } from "./command_catch.js";
 import { commandExplore } from "./command_explore.js";
 import { commandInspect } from "./command_inspect.js";
 import { commandMapBack, commandMapForward } from "./command_map.js";
+import { commandPokedex } from "./command_pokedex.js";
 
 // Le registre est construit par une fonction plutot que pose dans une
 // constante : chaque appel rend un objet neuf, que l'appelant ne peut
@@ -44,6 +45,11 @@ export function getCommands(): Record<string, CLICommand> {
       name: "inspect <pokemon_name>",
       description: "Shows details about a Pokemon you have caught",
       callback: commandInspect,
+    },
+    pokedex: {
+      name: "pokedex",
+      description: "Lists the Pokemon you have caught",
+      callback: commandPokedex,
     },
     exit: {
       name: "exit",
