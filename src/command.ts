@@ -1,15 +1,8 @@
+import type { CLICommand } from "./state.js";
+
 import { commandExit } from "./command_exit.js";
 import { commandHelp } from "./command_help.js";
-
-// Une commande du REPL : son nom, ce qu'elle fait, et la fonction a
-// appeler. Le rappel recoit le registre complet parce que certaines
-// commandes ont besoin de le parcourir — "help" liste les autres. Celles
-// qui n'en ont que faire, comme "exit", ignorent simplement l'argument.
-export type CLICommand = {
-  name: string;
-  description: string;
-  callback: (commands: Record<string, CLICommand>) => void;
-};
+import { commandMapBack, commandMapForward } from "./command_map.js";
 
 // Le registre est construit par une fonction plutot que pose dans une
 // constante : chaque appel rend un objet neuf, que l'appelant ne peut
@@ -23,6 +16,16 @@ export function getCommands(): Record<string, CLICommand> {
       name: "help",
       description: "Displays a help message",
       callback: commandHelp,
+    },
+    map: {
+      name: "map",
+      description: "Displays the next 20 location areas",
+      callback: commandMapForward,
+    },
+    mapb: {
+      name: "mapb",
+      description: "Displays the previous 20 location areas",
+      callback: commandMapBack,
     },
     exit: {
       name: "exit",
