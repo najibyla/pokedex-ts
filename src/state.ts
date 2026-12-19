@@ -1,7 +1,7 @@
 import { createInterface, type Interface } from "readline";
 
 import { getCommands } from "./command.js";
-import { PokeAPI } from "./pokeapi.js";
+import { PokeAPI, type Pokemon } from "./pokeapi.js";
 
 // Une commande du REPL. Le rappel ne recoit plus le registre mais
 // l'etat complet : une seule signature pour toutes les commandes, qui
@@ -12,7 +12,12 @@ export type CLICommand = {
   // Le rappel rend une promesse : les commandes qui interrogent le
   // reseau sont forcement asynchrones, et il faut pouvoir les attendre
   // avant de reafficher l'invite.
-  callback: (state: State) => Promise<void>;
+  //
+  // Les arguments supplementaires viennent des mots tapes apres la
+  // commande. Un parametre variadique est considere comme facultatif en
+  // TypeScript : une commande qui n'en a pas besoin peut simplement les
+  // omettre dans sa propre signature.
+  callback: (state: State, ...args: string[]) => Promise<void>;
 };
 
 // Tout ce que les commandes partagent. Regrouper ici evite de passer une
@@ -28,6 +33,10 @@ export type State = {
   // de se deplacer sans recalculer d'offset.
   nextLocationsURL: string | null;
   prevLocationsURL: string | null;
+  // Les Pokemon attrapes, ranges par nom. La fiche complete est gardee
+  // telle que l'API l'a rendue : inspect n'a ainsi aucune requete a
+  // refaire.
+  pokedex: Record<string, Pokemon>;
 };
 
 // Construit l'etat initial. La creation de l'interface readline et celle
@@ -50,5 +59,6 @@ export function initState(): State {
     // utilisera son URL par defaut.
     nextLocationsURL: null,
     prevLocationsURL: null,
+    pokedex: {},
   };
 }

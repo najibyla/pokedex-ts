@@ -46,9 +46,9 @@ export function startREPL(state: State): void {
       return;
     }
 
-    // Le premier mot est la commande ; le reste servira d'arguments
-    // dans les chapitres suivants.
+    // Le premier mot est la commande, les suivants ses arguments.
     const nom = mots[0];
+    const args = mots.slice(1);
     const commande = state.commands[nom];
 
     if (commande === undefined) {
@@ -62,7 +62,7 @@ export function startREPL(state: State): void {
     // REPL. Sans le await dans le try, la promesse rejetee echapperait a
     // ce bloc et remonterait en erreur non capturee.
     try {
-      await commande.callback(state);
+      await commande.callback(state, ...args);
     } catch (err) {
       console.log(err);
     }

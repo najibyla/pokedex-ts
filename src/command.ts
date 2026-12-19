@@ -2,6 +2,9 @@ import type { CLICommand } from "./state.js";
 
 import { commandExit } from "./command_exit.js";
 import { commandHelp } from "./command_help.js";
+import { commandCatch } from "./command_catch.js";
+import { commandExplore } from "./command_explore.js";
+import { commandInspect } from "./command_inspect.js";
 import { commandMapBack, commandMapForward } from "./command_map.js";
 
 // Le registre est construit par une fonction plutot que pose dans une
@@ -26,6 +29,21 @@ export function getCommands(): Record<string, CLICommand> {
       name: "mapb",
       description: "Displays the previous 20 location areas",
       callback: commandMapBack,
+    },
+    explore: {
+      name: "explore <location_area>",
+      description: "Lists the Pokemon found in a location area",
+      callback: commandExplore,
+    },
+    catch: {
+      name: "catch <pokemon_name>",
+      description: "Attempts to catch a Pokemon and add it to your Pokedex",
+      callback: commandCatch,
+    },
+    inspect: {
+      name: "inspect <pokemon_name>",
+      description: "Shows details about a Pokemon you have caught",
+      callback: commandInspect,
     },
     exit: {
       name: "exit",

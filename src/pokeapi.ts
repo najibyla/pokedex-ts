@@ -57,6 +57,27 @@ export class PokeAPI {
     return donnees;
   }
 
+  // Recupere la fiche complete d'un Pokemon par son nom.
+  async fetchPokemon(pokemonName: string): Promise<Pokemon> {
+    const url = `${PokeAPI.baseURL}/pokemon/${pokemonName}`;
+
+    const enCache = this.#cache.get<Pokemon>(url);
+    if (enCache !== undefined) {
+      return enCache;
+    }
+
+    const reponse = await fetch(url);
+
+    if (!reponse.ok) {
+      throw new Error(`${reponse.status} ${reponse.statusText} sur ${url}`);
+    }
+
+    const donnees = (await reponse.json()) as Pokemon;
+    this.#cache.add(url, donnees);
+
+    return donnees;
+  }
+
   // Recupere une zone precise, avec la liste des Pokemon qu'on y
   // rencontre.
   async fetchLocation(locationName: string): Promise<Location> {
@@ -102,6 +123,27 @@ export type Location = {
     pokemon: {
       name: string;
       url: string;
+    };
+  }[];
+};
+
+// Un Pokemon. Comme pour Location, seuls les champs utilises sont
+// declares : l'API en renvoie bien davantage.
+export type Pokemon = {
+  id: number;
+  name: string;
+  base_experience: number;
+  height: number;
+  weight: number;
+  stats: {
+    base_stat: number;
+    stat: {
+      name: string;
+    };
+  }[];
+  types: {
+    type: {
+      name: string;
     };
   }[];
 };
